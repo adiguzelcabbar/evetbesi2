@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EvET Besi Çiftliği | Gebze Kurbanlık ve Büyükbaş Hayvan Satışı</title>
+    <meta name="description"
+        content="Gebze Tavşanlı köyünde güvenilir kurbanlık, büyükbaş hayvan ve hisse satışı. Doğal besi çiftliğimizden aracısız alım yapmak için hemen iletişime geçin.">
+    <meta name="keywords"
+        content="gebze kurbanlık, tavşanlı köyü besi çiftliği, kocaeli hisse satışı, büyükbaş hayvan, evet besi çiftliği">
+
+    <!-- Favicon -->
+    <link rel="icon" href="./assets/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="./assets/favicon.png">
+
+    <!-- Open Graph (OG) Meta Tags -->
+    <meta property="og:title" content="EvET Besi Çiftliği | Gebze Kurbanlık ve Büyükbaş Hayvan Satışı">
+    <meta property="og:description"
+        content="Gebze Tavşanlı köyünde güvenilir kurbanlık, büyükbaş hayvan ve hisse satışı. Doğal besi çiftliğimizden aracısız alım yapmak için hemen iletişime geçin.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="EvET Besi Çiftliği" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Full-width single-image slider */
+        .slider-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.25rem;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+            background: #e7e5e4;
+        }
+
+        .slider-track {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform;
+        }
+
+        .slider-slide {
+            flex: 0 0 100%;
+            position: relative;
+            height: 320px;
+        }
+
+        @media (min-width: 768px) {
+            .slider-slide {
+                height: 480px;
+            }
+        }
+
+        .slider-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .slider-slide .slide-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.38) 0%, transparent 60%);
+        }
+
+        /* dot indicators */
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .slider-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: #c7bfb5;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s, width 0.3s;
+        }
+
+        .slider-dot.active {
+            background: #1a3622;
+            width: 24px;
+        }
+
+        /* Announcement pulse badge */
+        @keyframes pulse-ring {
+            0% {
+                box-shadow: 0 0 0 0 rgba(212, 163, 115, 0.5);
+            }
+
+            70% {
+                box-shadow: 0 0 0 14px rgba(212, 163, 115, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(212, 163, 115, 0);
+            }
+        }
+
+        .pulse-badge {
+            animation: pulse-ring 2s infinite;
+        }
+
+        /* Shimmer animation */
+        @keyframes shimmer {
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        /* Compact bento grid */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        @media (min-width: 1024px) {
+            .bento-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .bento-featured {
+                grid-column: span 2;
+            }
+        }
+
+        .bento-card {
+            border-radius: 1rem;
+            padding: 1rem 1.1rem;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 0.75rem;
+            transition: transform 0.25s, box-shadow 0.25s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bento-card:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Featured card stays column layout */
+        .bento-featured.bento-card {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 1.4rem 1.5rem;
+        }
+
+        .bento-card .bento-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Horizontal scroll card rows on mobile for services etc. */
+        .mobile-hscroll {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            padding-bottom: 0.5rem;
+        }
+
+        .mobile-hscroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .mobile-hscroll>* {
+            flex: 0 0 80vw;
+            max-width: 300px;
+            scroll-snap-align: start;
+        }
+
+        @media (min-width: 768px) {
+            .mobile-hscroll {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                overflow-x: visible;
+                scroll-snap-type: none;
+            }
+
+            .mobile-hscroll>* {
+                flex: unset;
+                max-width: unset;
+            }
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            green: '#1a3622',
+                            light: '#2a5b3a',
+                            primary: '#2d6a4f',
+                            accent: '#d4a373',
+                            earth: '#8b5a2b',
+                        }
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 3s infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- WebSite JSON-LD Schema Markup -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "EvET Besi Çiftliği",
+      "url": "https://www.evetbesiciftligi.com/"
+    }
+    </script>
+
+    <!-- Blog ItemList Schema Markup -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "İslami Usullerin Önemi" },
+        { "@type": "ListItem", "position": 2, "name": "Profesyonel Kasap Tercihi" },
+        { "@type": "ListItem", "position": 3, "name": "Etin Dinlendirilmesi" }
+      ]
+    }
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0LYJWJB1JE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-0LYJWJB1JE');
+    </script>
+</head>
+
+<body class="font-sans text-stone-800 bg-stone-50 overflow-x-hidden">
+
+    <!-- Sticky Navbar -->
+    <nav id="navbar"
+        class="fixed top-0 w-full z-50 transition-all duration-300 py-5 px-6 md:px-12 flex justify-between items-center bg-transparent">
+        <a href="#" class="flex items-center hover:opacity-90 transition-opacity p-2 -ml-2 drop-shadow-md">
+            <img src="assets/logo.png" alt="EvET Besi Çiftliği logosu - Gebze Tavşanlı kurbanlık çiftliği"
+                class="h-12 sm:h-14 w-auto" />
+        </a>
+        <a href="#contact"
+            class="px-6 py-2.5 rounded-full bg-white/10 backdrop-blur-md text-white border border-white/20 hover:bg-white/20 transition-all font-medium text-sm shadow-sm">
+            İletişim
+        </a>
+    </nav>
+
+    <!-- ===== 1) HERO SECTION ===== -->
+    <section class="relative min-h-[100svh] flex items-center justify-center pt-20 px-4">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="assets/hero_bg.png"
+                alt="Gebze Tavşanlı EvET Besi Çiftliği kurbanlık büyükbaş hayvan çiftliği genel görünümü"
+                class="w-full h-full object-cover select-none" />
+            <div class="absolute inset-0 bg-brand-green/80 mix-blend-multiply"></div>
+            <div class="absolute inset-0 bg-black/45"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-50 via-transparent to-transparent"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 w-full max-w-5xl mx-auto text-center flex flex-col items-center mt-12 md:mt-0">
+            <!-- Top Badge -->
+            <div
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-accent/20 backdrop-blur-sm border border-brand-accent/30 text-brand-accent text-sm font-medium mb-10 md:mb-6">
+                <i class="fa-solid fa-award"></i>
+                <span class="tracking-wide uppercase text-xs font-bold">100% Doğal Üretim</span>
+            </div>
+
+            <!-- Logo image + BESİ ÇİFTLİĞİ text -->
+            <div class="mb-6 md:mb-5 drop-shadow-2xl flex flex-col items-center gap-3">
+                <img src="assets/logo.png" alt="EvET BESİ ÇİFTLİĞİ - Gebze Tavşanlı Kurbanlık ve Büyükbaş Hayvan"
+                    class="h-24 sm:h-32 md:h-40 lg:h-48 w-auto mx-auto object-contain"
+                    style="filter: drop-shadow(0 4px 24px rgba(0,0,0,0.45)) brightness(1.08);" />
+                <h1 class="font-display font-extrabold tracking-[0.18em] text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl drop-shadow-xl uppercase"
+                    style="letter-spacing:0.15em; text-shadow: 0 2px 18px rgba(0,0,0,0.5);">
+                    BESİ ÇİFTLİĞİ
+                </h1>
+            </div>
+
+            <!-- Subtitle -->
+            <h2
+                class="text-lg md:text-2xl text-stone-200 font-light mb-14 md:mb-12 max-w-3xl drop-shadow-md leading-relaxed">
+                Kurbanlıkta Güvenin, Besicilikte Kalitenin Adresi
+                <span
+                    class="font-medium text-white flex items-center justify-center gap-2 mt-3 opacity-90 text-base md:text-lg">
+                    <i class="fa-solid fa-location-dot text-brand-accent"></i> Gebze / Tavşanlı Köyü
+                </span>
+            </h2>
+
+            <!-- Action Buttons Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-2xl px-4 md:px-0">
+                <!-- 1. Hemen Ara -->
+                <a href="aramalar/?tel=%2B905354831313"
+                    class="group relative flex items-center justify-center gap-3 px-6 py-4 bg-brand-primary hover:bg-brand-light text-white rounded-xl font-medium transition-all duration-300 shadow-lg shadow-brand-primary/30 hover:shadow-brand-primary/50 transform hover:-translate-y-1 overflow-hidden">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]">
+                    </div>
+                    <i class="fa-solid fa-phone text-xl group-hover:rotate-12 transition-transform"></i>
+                    <span class="relative z-10 w-full text-left sm:text-center text-[15px]">Hemen Ara</span>
+                </a>
+
+                <!-- 2. WhatsApp -->
+                <a href="wpiletisim/?text=Merhaba%2C%20kurbanlık%20fiyatları%20hakkında%20bilgi%20almak%20istiyorum."
+                    class="group relative flex items-center justify-center gap-3 px-6 py-4 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-xl font-medium transition-all duration-300 shadow-lg shadow-[#25D366]/30 hover:shadow-[#25D366]/50 transform hover:-translate-y-1 overflow-hidden">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]">
+                    </div>
+                    <i class="fa-brands fa-whatsapp text-2xl group-hover:scale-110 transition-transform"></i>
+                    <span class="relative z-10 w-full text-left sm:text-center text-[15px]">WhatsApp'tan Fiyat Al</span>
+                </a>
+
+                <!-- 3. Yol Tarifi -->
+                <a href="https://maps.app.goo.gl/SH6xKavQnFdSRGEg6"
+                    target="_blank"
+                    class="group flex items-center justify-center gap-3 px-6 py-4 bg-black/40 backdrop-blur-md border border-brand-accent/40 hover:bg-black/60 hover:border-brand-accent text-white rounded-xl font-medium transition-all duration-300 transform hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(212,163,115,0.2)]">
+                    <i
+                        class="fa-solid fa-map-location-dot text-brand-accent text-xl group-hover:-translate-y-1 transition-transform"></i>
+                    <span class="w-full text-left sm:text-center text-[15px]">Yol Tarifi Al</span>
+                </a>
+
+                <!-- 4. Instagram -->
+                <a href="https://www.instagram.com/evetetciftligi/" target="_blank"
+                    class="group flex items-center justify-center gap-3 px-6 py-4 bg-black/40 backdrop-blur-md border border-stone-500/40 hover:bg-black/60 hover:border-stone-400 text-white rounded-xl font-medium transition-all duration-300 transform hover:-translate-y-1">
+                    <i
+                        class="fa-brands fa-instagram text-stone-300 group-hover:text-pink-500 text-2xl transition-colors duration-300"></i>
+                    <span class="w-full text-left sm:text-center text-[15px]">Instagram'da İncele</span>
+                </a>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="mt-10 md:mt-16 flex flex-col items-center opacity-70 hover:opacity-100 transition-opacity">
+                <span class="text-white/80 text-xs tracking-widest uppercase mb-3 font-medium">Daha Fazla</span>
+                <i class="fa-solid fa-chevron-down text-white animate-bounce-slow text-2xl"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 2) ÇİFTLİĞİMİZDEN KARELER - Full-width Slider ===== -->
+    <section id="galeri" class="py-12 md:py-16 bg-[#f9fafb] relative z-20">
+        <div class="max-w-5xl mx-auto px-4 md:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-8">
+                <h2 class="text-3xl md:text-5xl font-display font-bold text-brand-green mb-4">Çiftliğimizden Kareler
+                </h2>
+                <div class="w-24 h-1.5 bg-gradient-to-r from-brand-green to-brand-accent mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Slider -->
+            <div class="relative">
+                <!-- Prev/Next overlay buttons -->
+                <button id="sl-prev" aria-label="Önceki"
+                    class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/80 backdrop-blur shadow-lg flex items-center justify-center text-brand-green hover:bg-brand-green hover:text-white transition-all duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
+                        stroke-width="2.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                    </svg>
+                </button>
+                <button id="sl-next" aria-label="Sonraki"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/80 backdrop-blur shadow-lg flex items-center justify-center text-brand-green hover:bg-brand-green hover:text-white transition-all duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
+                        stroke-width="2.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                    </svg>
+                </button>
+
+                <div class="slider-wrapper">
+                    <div id="sl-track" class="slider-track">
+                        <div class="slider-slide">
+                            <img src="./assets/çkareler1.jpeg"
+                                alt="Gebze Tavşanlı EvET Besi Çiftliği büyükbaş hayvan kurbanlık görüntüsü 1" />
+                            <div class="slide-overlay"></div>
+                        </div>
+                        <div class="slider-slide">
+                            <img src="./assets/çkareler2.jpeg"
+                                alt="EvET Besi Çiftliği Gebze Tavşanlı kurbanlık sığır ahır görüntüsü 2" />
+                            <div class="slide-overlay"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dot indicators -->
+                <div class="slider-dots" id="sl-dots">
+                    <button class="slider-dot active" data-idx="0" aria-label="Görsel 1"></button>
+                    <button class="slider-dot" data-idx="1" aria-label="Görsel 2"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 3) KURBANLIK SATIŞLARIMIZ BAŞLADI - Duyuru ===== -->
+    <section id="duyuru"
+        class="relative z-20 bg-gradient-to-br from-[#1a3622] via-[#2d6a4f] to-[#1a3622] overflow-hidden">
+        <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-brand-accent/10 blur-3xl pointer-events-none">
+        </div>
+        <div
+            class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-brand-accent/8 blur-3xl pointer-events-none">
+        </div>
+        <div class="absolute inset-0 bg-[url('assets/hero_bg.png')] bg-cover bg-center opacity-5"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 md:px-8 py-16 md:py-24 flex flex-col items-center text-center">
+            <div
+                class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-brand-accent/20 border border-brand-accent/40 text-brand-accent text-xs font-bold uppercase tracking-widest mb-8 pulse-badge">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z" />
+                </svg>
+                Özel Sezon Kampanyası
+            </div>
+
+            <h2
+                class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold text-white mb-10 leading-tight drop-shadow-xl">
+                Kurbanlık <span class="text-brand-accent">Satışlarımız</span><br class="hidden sm:block"> Başladı!
+            </h2>
+
+            <div class="flex flex-col sm:flex-row gap-4 w-full max-w-lg">
+                <a href="aramalar/?tel=%2B905354831313"
+                    class="group relative flex items-center justify-center gap-3 px-8 py-4 bg-white hover:bg-stone-50 text-brand-green rounded-2xl font-bold transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-1 flex-1 overflow-hidden">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-transparent via-brand-green/5 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]">
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 group-hover:rotate-12 transition-transform"
+                        fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 6.75Z" />
+                    </svg>
+                    <span>Hemen Ara</span>
+                </a>
+                <a href="wpiletisim/?text=Merhaba%2C%20kurbanlık%20fiyatları%20hakkında%20bilgi%20almak%20istiyorum."
+                    target="_blank"
+                    class="group relative flex items-center justify-center gap-3 px-8 py-4 bg-[#25D366] hover:bg-[#1fb058] text-white rounded-2xl font-bold transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-1 flex-1 overflow-hidden">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]">
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                    </svg>
+                    <span>WhatsApp'tan Fiyat Al</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 4) TESİS ÖZELLİKLERİ & KESİM DETAYLARI - Checklist ===== -->
+    <section id="tesis" class="py-12 md:py-20 bg-white relative z-20">
+        <div class="max-w-3xl mx-auto px-4 md:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-5xl font-display font-bold text-brand-green mb-5">Tesis Özellikleri &amp;
+                    Kesim Detayları</h2>
+                <div class="w-24 h-1.5 bg-gradient-to-r from-brand-green to-brand-accent mx-auto rounded-full"></div>
+            </div>
+
+            <ul class="divide-y divide-stone-100">
+                <li
+                    class="flex items-center justify-between py-4 px-2 group hover:bg-stone-50 rounded-xl transition-colors duration-200">
+                    <span class="font-display font-semibold text-stone-800 text-base md:text-lg">Özel Hassas
+                        Kesimler</span>
+                    <svg class="w-6 h-6 text-brand-primary flex-shrink-0 ml-4" fill="none" viewBox="0 0 24 24"
+                        stroke-width="2.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                    </svg>
+                </li>
+                <li
+                    class="flex items-center justify-between py-4 px-2 group hover:bg-stone-50 rounded-xl transition-colors duration-200">
+                    <span class="font-display font-semibold text-stone-800 text-base md:text-lg">İslami Usullere Uygun
+                        Kesim</span>
+                    <svg class="w-6 h-6 text-brand-primary flex-shrink-0 ml-4" fill="none" viewBox="0 0 24 24"
+                        stroke-width="2.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                    </svg>
+                </li>
+                <li
+                    class="flex items-center justify-between py-4 px-2 group hover:bg-stone-50 rounded-xl transition-colors duration-200">
+                    <span class="font-display font-semibold text-stone-800 text-base md:text-lg">Birinci Gün Kesim &amp;
+                        Aynı Gün Teslim</span>
+                    <svg class="w-6 h-6 text-brand-primary flex-shrink-0 ml-4" fill="none" viewBox="0 0 24 24"
+                        stroke-width="2.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                    </svg>
+                </li>
+                <li
+                    class="flex items-center justify-between py-4 px-2 group hover:bg-stone-50 rounded-xl transition-colors duration-200">
+                    <span class="font-display font-semibold text-stone-800 text-base md:text-lg">Özel Hijyenik Kesim
+                        Tesisi</span>
+                    <svg class="w-6 h-6 text-brand-primary flex-shrink-0 ml-4" fill="none" viewBox="0 0 24 24"
+                        stroke-width="2.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                    </svg>
+                </li>
+                <li
+                    class="flex items-center justify-between py-4 px-2 group hover:bg-stone-50 rounded-xl transition-colors duration-200">
+                    <span class="font-display font-semibold text-stone-800 text-base md:text-lg">İkramlıklar &amp;
+                        Misafir Ağırlama</span>
+                    <svg class="w-6 h-6 text-brand-primary flex-shrink-0 ml-4" fill="none" viewBox="0 0 24 24"
+                        stroke-width="2.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                    </svg>
+                </li>
+                <li
+                    class="flex items-center justify-between py-4 px-2 group hover:bg-stone-50 rounded-xl transition-colors duration-200">
+                    <span class="font-display font-semibold text-stone-800 text-base md:text-lg">Geniş &amp; Ücretsiz
+                        Otopark</span>
+                    <svg class="w-6 h-6 text-brand-primary flex-shrink-0 ml-4" fill="none" viewBox="0 0 24 24"
+                        stroke-width="2.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                    </svg>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===== 5) HİZMETLERİMİZ ===== -->
+    <section id="services" class="py-16 md:py-24 bg-[#f9fafb] relative z-20">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-display font-bold text-brand-green mb-6">Hizmetlerimiz</h2>
+                <div class="w-24 h-1.5 bg-gradient-to-r from-brand-green to-brand-accent mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Mobile: horizontal scroll, Desktop: 3-col grid -->
+            <div class="mobile-hscroll">
+                <div
+                    class="bg-white p-7 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border border-stone-100 flex flex-col items-center text-center group hover:-translate-y-2">
+                    <div
+                        class="w-16 h-16 bg-brand-light/10 rounded-2xl flex items-center justify-center text-brand-primary mb-5 group-hover:bg-brand-primary group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-cow text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-bold mb-3 text-stone-800">Kurbanlık Satışı</h3>
+                    <p class="text-stone-600 leading-relaxed font-light text-[15px]">İslami usullere uygun, veteriner
+                        kontrolünde yetiştirilmiş sağlıklı kurbanlıklar.</p>
+                </div>
+
+                <div
+                    class="bg-white p-7 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border border-stone-100 flex flex-col items-center text-center group hover:-translate-y-2">
+                    <div
+                        class="w-16 h-16 bg-brand-accent/15 rounded-2xl flex items-center justify-center text-brand-accent mb-5 group-hover:bg-brand-accent group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-chart-pie text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-bold mb-3 text-stone-800">Hisse Satışı</h3>
+                    <p class="text-stone-600 leading-relaxed font-light text-[15px]">Büyükbaş kurbanlıklar için
+                        güvenilir, eşit dağıtımlı ve şeffaf hisse organizasyonu.</p>
+                </div>
+
+                <div
+                    class="bg-white p-7 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border border-stone-100 flex flex-col items-center text-center group hover:-translate-y-2">
+                    <div
+                        class="w-16 h-16 bg-brand-light/10 rounded-2xl flex items-center justify-center text-brand-primary mb-5 group-hover:bg-brand-primary group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-tags text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-bold mb-3 text-stone-800">Büyükbaş Hayvan Satışı</h3>
+                    <p class="text-stone-600 leading-relaxed font-light text-[15px]">Yılın her dönemi özenle beslenmiş,
+                        birinci sınıf kalitede büyükbaş hayvan temini.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 6) KURBAN BAYRAMI GERİ SAYIM ===== -->
+    <section id="countdown" class="py-20 md:py-24 bg-[#14291a] relative z-20 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-[url('assets/hero_bg.png')] bg-cover bg-center opacity-5 mix-blend-overlay">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#112417] via-transparent to-transparent opacity-80">
+            </div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 md:px-8 text-center flex flex-col items-center">
+            <div
+                class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-brand-accent/10 sm:bg-brand-accent/20 backdrop-blur-md border border-brand-accent/30 text-brand-accent text-sm font-medium mb-6">
+                <i class="fa-regular fa-calendar-check text-base"></i>
+                <span class="tracking-widest uppercase text-[11px] md:text-xs font-bold">Büyük Güne Yaklaşıyoruz</span>
+            </div>
+
+            <h2
+                class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white mb-12 lg:mb-16 drop-shadow-xl tracking-tight px-4 leading-tight">
+                2026 Kurban Bayramı'na Kalan Süre
+            </h2>
+
+            <div id="countdown-timer"
+                class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 md:gap-8 w-full max-w-4xl mx-auto">
+                <div
+                    class="bg-black/30 backdrop-blur-md border border-brand-accent/20 rounded-2xl md:rounded-3xl p-5 sm:p-6 md:p-8 flex flex-col items-center justify-center transform hover:-translate-y-2 hover:border-brand-accent/50 hover:bg-black/40 hover:shadow-[0_10px_30px_rgba(212,163,115,0.15)] transition-all duration-300 group">
+                    <span id="cd-days"
+                        class="text-5xl sm:text-6xl md:text-7xl font-display font-bold text-white mb-1 md:mb-2 drop-shadow-md group-hover:scale-105 transition-transform duration-300">00</span>
+                    <span
+                        class="text-brand-accent font-medium uppercase tracking-widest text-[10px] sm:text-xs md:text-sm opacity-90">Gün</span>
+                </div>
+                <div
+                    class="bg-black/30 backdrop-blur-md border border-brand-accent/20 rounded-2xl md:rounded-3xl p-5 sm:p-6 md:p-8 flex flex-col items-center justify-center transform hover:-translate-y-2 hover:border-brand-accent/50 hover:bg-black/40 hover:shadow-[0_10px_30px_rgba(212,163,115,0.15)] transition-all duration-300 group">
+                    <span id="cd-hours"
+                        class="text-5xl sm:text-6xl md:text-7xl font-display font-bold text-white mb-1 md:mb-2 drop-shadow-md group-hover:scale-105 transition-transform duration-300">00</span>
+                    <span
+                        class="text-brand-accent font-medium uppercase tracking-widest text-[10px] sm:text-xs md:text-sm opacity-90">Saat</span>
+                </div>
+                <div
+                    class="bg-black/30 backdrop-blur-md border border-brand-accent/20 rounded-2xl md:rounded-3xl p-5 sm:p-6 md:p-8 flex flex-col items-center justify-center transform hover:-translate-y-2 hover:border-brand-accent/50 hover:bg-black/40 hover:shadow-[0_10px_30px_rgba(212,163,115,0.15)] transition-all duration-300 group">
+                    <span id="cd-minutes"
+                        class="text-5xl sm:text-6xl md:text-7xl font-display font-bold text-white mb-1 md:mb-2 drop-shadow-md group-hover:scale-105 transition-transform duration-300">00</span>
+                    <span
+                        class="text-brand-accent font-medium uppercase tracking-widest text-[10px] sm:text-xs md:text-sm opacity-90">Dakika</span>
+                </div>
+                <div
+                    class="bg-black/30 backdrop-blur-md border border-brand-accent/20 rounded-2xl md:rounded-3xl p-5 sm:p-6 md:p-8 flex flex-col items-center justify-center transform hover:-translate-y-2 hover:border-brand-accent/50 hover:bg-black/40 hover:shadow-[0_10px_30px_rgba(212,163,115,0.15)] transition-all duration-300 group">
+                    <span id="cd-seconds"
+                        class="text-5xl sm:text-6xl md:text-7xl font-display font-bold text-white mb-1 md:mb-2 drop-shadow-md group-hover:scale-105 transition-transform duration-300">00</span>
+                    <span
+                        class="text-brand-accent font-medium uppercase tracking-widest text-[10px] sm:text-xs md:text-sm opacity-90">Saniye</span>
+                </div>
+            </div>
+
+            <div class="mt-12 md:mt-16 sm:px-4 w-full sm:w-auto">
+                <a href="wpiletisim/?text=Merhaba%2C%20kurbanlık%20fiyatları%20hakkında%20bilgi%20almak%20istiyorum."
+                    class="w-full sm:w-auto flex sm:inline-flex items-center justify-center gap-3 px-8 py-4 sm:py-5 bg-brand-accent hover:bg-[#b0855b] text-white rounded-xl sm:rounded-2xl font-bold transition-all duration-300 shadow-[0_4px_20px_rgba(212,163,115,0.3)] hover:shadow-[0_8px_30px_rgba(212,163,115,0.5)] transform hover:-translate-y-1 text-[15px] sm:text-base">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    <span>Tükenmeden Hissenizi Ayırtın</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 7) KURBAN KESİMİ HAKKINDA ÖNEMLİ BİLGİLER ===== -->
+    <section id="blog" class="py-20 md:py-24 bg-[#f9fafb] relative z-20">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+            <div class="text-center mb-12 md:mb-16">
+                <h2 class="text-3xl md:text-5xl font-display font-bold text-brand-green mb-6">Kurban Kesimi Hakkında
+                    Önemli Bilgiler</h2>
+                <div class="w-24 h-1.5 bg-gradient-to-r from-brand-green to-brand-accent mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+                <article
+                    class="bg-white rounded-2xl overflow-hidden shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all duration-500 border border-stone-100 group flex flex-col">
+                    <div class="h-48 overflow-hidden relative border-b border-stone-100 bg-stone-100">
+                        <img src="assets/blog1.jpg" alt="Gebze Tavşanlı doğal besi büyükbaş ve kurbanlık kesimi"
+                            class="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <div class="p-8 flex flex-col flex-1">
+                        <h3
+                            class="text-lg md:text-xl font-display font-bold text-stone-800 mb-4 group-hover:text-brand-primary transition-colors leading-snug">
+                            Kurban İbadetinde İslami Usullerin Önemi</h3>
+                        <div class="flex-1 mb-6">
+                            <p class="text-stone-600 leading-relaxed font-light text-[15px] text-justify">Kurban
+                                kesiminde niyetten tekbire, hayvanın yaşı, sağlığı ve fiziki yeterliliğine kadar dikkat
+                                edilmesi gereken dini hassasiyetler ve fıkhi detaylar nelerdir?</p>
+                            <div id="blog-content-1"
+                                class="overflow-hidden max-h-0 transition-all duration-500 ease-in-out opacity-0">
+                                <div class="pt-4 mt-4 border-t border-stone-100/50">
+                                    <p class="text-stone-600 leading-relaxed font-light text-[15px] text-justify">
+                                        Kurbanlık hayvanın seçiminde dikkat edilmesi gereken en temel kural, hayvanın
+                                        İslami referanslara uygun yaşını doldurmuş ve görünür kalıcı bir fiziki
+                                        kusurunun bulunmamasıdır. Kesim esnasında hayvanlara eziyet edilmemesi, doğru
+                                        bıçak kullanımı ve hayvanın kıbleye yöneltilerek usulünce tekbir getirilmesi
+                                        detaylarına çiftliğimizde hassasiyetle uyulmaktadır.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="toggleBlog('blog-content-1', this)"
+                            class="inline-flex items-center gap-2 text-sm font-bold text-brand-green hover:text-brand-accent transition-colors w-fit mt-auto group/btn cursor-pointer outline-none">
+                            <span>Devamını Oku</span> <i
+                                class="fa-solid fa-chevron-down transform transition-transform duration-300"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <article
+                    class="bg-white rounded-2xl overflow-hidden shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all duration-500 border border-stone-100 group flex flex-col">
+                    <div class="h-48 overflow-hidden relative border-b border-stone-100 bg-stone-100">
+                        <img src="assets/blog2.jpg"
+                            alt="EvET Besi Çiftliği İslami usullere uygun porsiyonlama ve kasaplık"
+                            class="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <div class="p-8 flex flex-col flex-1">
+                        <h3
+                            class="text-lg md:text-xl font-display font-bold text-stone-800 mb-4 group-hover:text-brand-primary transition-colors leading-snug">
+                            Neden Profesyonel Kasaplar Tercih Edilmeli?</h3>
+                        <div class="flex-1 mb-6">
+                            <p class="text-stone-600 leading-relaxed font-light text-[15px] text-justify">Hayvanın
+                                strese girmemesi, et kalitesinin korunması ve iş güvenliği açısından kesim, yüzme ve
+                                parçalama işlemlerinin uzman ekiplerce yapılmasının sağladığı avantajlar.</p>
+                            <div id="blog-content-2"
+                                class="overflow-hidden max-h-0 transition-all duration-500 ease-in-out opacity-0">
+                                <div class="pt-4 mt-4 border-t border-stone-100/50">
+                                    <p class="text-stone-600 leading-relaxed font-light text-[15px] text-justify">Kesim
+                                        işlemlerinin ehliyetli kişilerce yapılması, hayvan refahını sağlamakla birlikte
+                                        etin doğru noktalardan kesilip parçalanarak fire verilmesini de en aza indirger.
+                                        Deri yüzme işleminin itina ile kalitesini yitirmeden yapılmasını sağlayan usta
+                                        kasap ekibimiz, en modern hijyen kurallarına dikkat ederek süreci kısa sürede
+                                        profesyonelce tamamlamaktadır.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="toggleBlog('blog-content-2', this)"
+                            class="inline-flex items-center gap-2 text-sm font-bold text-brand-green hover:text-brand-accent transition-colors w-fit mt-auto group/btn cursor-pointer outline-none">
+                            <span>Devamını Oku</span> <i
+                                class="fa-solid fa-chevron-down transform transition-transform duration-300"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <article
+                    class="bg-white rounded-2xl overflow-hidden shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all duration-500 border border-stone-100 group flex flex-col">
+                    <div class="h-48 overflow-hidden relative border-b border-stone-100 bg-stone-100">
+                        <img src="assets/blog3.jpg" alt="Hijyenik karkas et dinlendirme ve adil hisse paylaştırma"
+                            class="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <div class="p-8 flex flex-col flex-1">
+                        <h3
+                            class="text-lg md:text-xl font-display font-bold text-stone-800 mb-4 group-hover:text-brand-primary transition-colors leading-snug">
+                            Kesim Sonrası Etin Dinlendirilmesi ve Paylaşım</h3>
+                        <div class="flex-1 mb-6">
+                            <p class="text-stone-600 leading-relaxed font-light text-[15px] text-justify">Sağlıklı
+                                tüketim için kurban etinin uygun sıcaklıkta dinlendirilme süresi, doğru saklama
+                                koşulları ve hisse dağıtımında dikkat edilmesi gereken adalet ilkeleri.</p>
+                            <div id="blog-content-3"
+                                class="overflow-hidden max-h-0 transition-all duration-500 ease-in-out opacity-0">
+                                <div class="pt-4 mt-4 border-t border-stone-100/50">
+                                    <p class="text-stone-600 leading-relaxed font-light text-[15px] text-justify">Taze
+                                        kesilmiş etin rigormortis (ölüm sertliği) evresini tamamlaması için en az 12-24
+                                        saat serin ve hijyenik ortamda dinlendirilmesi önemlidir. Bu sayede etin lezzeti
+                                        artar ve sindirimi kolaylaşır. Ayrıca İslami kurallar gereğince tüm
+                                        hissedarlara, kemikli ve kemiksiz bölümlerin tamamen şeffaf ve adaletli olarak,
+                                        tartı usulüyle paylaştırılması esastır.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="toggleBlog('blog-content-3', this)"
+                            class="inline-flex items-center gap-2 text-sm font-bold text-brand-green hover:text-brand-accent transition-colors w-fit mt-auto group/btn cursor-pointer outline-none">
+                            <span>Devamını Oku</span> <i
+                                class="fa-solid fa-chevron-down transform transition-transform duration-300"></i>
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 8) NEDEN BİZİ SEÇMELİSİNİZ? ===== -->
+    <section class="py-16 pb-24 md:py-24 bg-stone-50 relative z-20">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+            <div class="text-center mb-10 md:mb-16">
+                <h2 class="text-3xl md:text-5xl font-display font-bold text-brand-green mb-6">Neden Bizi Seçmelisiniz?
+                </h2>
+                <div class="w-24 h-1.5 bg-gradient-to-r from-brand-green to-brand-accent mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Mobile: horizontal scroll, Desktop: 3-col grid -->
+            <div class="mobile-hscroll">
+                <div
+                    class="bg-white p-7 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all duration-500 border border-stone-100 group hover:-translate-y-2">
+                    <div
+                        class="w-16 h-16 bg-brand-green/10 rounded-2xl flex items-center justify-center text-brand-green mb-5 group-hover:bg-brand-green group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-cow text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-bold mb-3 text-stone-800">Doğal Besi Ortamı</h3>
+                    <p class="text-stone-600 leading-relaxed font-light text-[15px]">Hayvanlarımız %100 doğal yemlerle,
+                        veteriner kontrolünde stresten uzak, geniş alanlarımızda özenle yetiştirilmektedir.</p>
+                </div>
+
+                <div
+                    class="bg-white p-7 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all duration-500 border border-stone-100 group hover:-translate-y-2">
+                    <div
+                        class="w-16 h-16 bg-brand-accent/15 rounded-2xl flex items-center justify-center text-brand-accent mb-5 group-hover:bg-brand-accent group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-scale-balanced text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-bold mb-3 text-stone-800">Şeffaf Tartım &amp; Kesim</h3>
+                    <p class="text-stone-600 leading-relaxed font-light text-[15px]">Canlı baskül veya karkas teslimat
+                        seçenekleriyle tam şeffaflık. İslami usullere uygun hijyenik ortamlarda uzman kasaplarımızla
+                        kesim.</p>
+                </div>
+
+                <div
+                    class="bg-white p-7 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all duration-500 border border-stone-100 group hover:-translate-y-2">
+                    <div
+                        class="w-16 h-16 bg-brand-green/10 rounded-2xl flex items-center justify-center text-brand-green mb-5 group-hover:bg-brand-green group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-truck-fast text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-bold mb-3 text-stone-800">Kolay Ulaşım</h3>
+                    <p class="text-stone-600 leading-relaxed font-light text-[15px]">İstanbul ve çevre illerden
+                        kolaylıkla ulaşılabilecek bir noktadayız. Rahat ve ücretsiz geniş otopark imkânı.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 9) BİZE ULAŞIN ===== -->
+    <section id="contact" class="py-24 bg-white relative z-20">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-display font-bold text-brand-green mb-6">Bize Ulaşın</h2>
+                <div class="w-24 h-1.5 bg-gradient-to-r from-brand-green to-brand-accent mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
+                <div
+                    class="bg-stone-50 p-10 md:p-14 rounded-3xl border border-stone-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col justify-center">
+                    <div class="mb-10">
+                        <span
+                            class="text-brand-accent font-bold tracking-wider uppercase text-sm mb-3 block">Adresimiz</span>
+                        <p class="text-2xl md:text-3xl font-display font-bold text-stone-800 flex items-start gap-4">
+                            <i class="fa-solid fa-location-dot mt-1 text-brand-primary"></i>
+                            Tavşanlı Köyü, Gebze / Kocaeli
+                        </p>
+                    </div>
+                    <div class="space-y-8">
+                        <div class="flex flex-col gap-6">
+                            <div>
+                                <span class="text-brand-accent font-bold tracking-wider uppercase text-sm mb-2 block">1.
+                                    Telefon</span>
+                                <a href="aramalar/?tel=%2B905354831313"
+                                    class="text-3xl font-display font-bold text-brand-green hover:text-brand-light transition-colors flex items-center gap-4">
+                                    <i class="fa-solid fa-phone-volume"></i> 0535 483 13 13
+                                </a>
+                            </div>
+                            <div>
+                                <span class="text-brand-accent font-bold tracking-wider uppercase text-sm mb-2 block">2.
+                                    Telefon</span>
+                                <a href="aramalar/?tel=%2B905458431113"
+                                    class="text-3xl font-display font-bold text-brand-green hover:text-brand-light transition-colors flex items-center gap-4">
+                                    <i class="fa-solid fa-phone-volume"></i> 0545 843 11 13
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="h-[400px] lg:h-auto min-h-[400px] w-full bg-stone-200 rounded-3xl overflow-hidden shadow-inner border border-stone-300 relative group">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d754.6267592980608!2d29.49977926966836!3d40.8387904128272!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cb2758cc8d16af%3A0x3012f2e60a5bf49f!2zRXZFVCBCZXNpIMOHaWZ0bGnEn2k!5e0!3m2!1str!2str!4v1777458384514!5m2!1str!2str"
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade" class="absolute inset-0"></iframe>
+                    <a href="https://maps.app.goo.gl/SH6xKavQnFdSRGEg6"
+                        target="_blank"
+                        class="absolute bottom-6 right-6 bg-white/90 backdrop-blur text-brand-green font-bold px-5 py-3 rounded-xl shadow-lg border border-stone-100 hover:bg-brand-primary hover:text-white transition-colors duration-300 flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Haritayı Aç
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#112417] text-stone-300 py-12 relative overflow-hidden">
+        <div
+            class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-brand-accent to-transparent opacity-30">
+        </div>
+        <div class="max-w-7xl mx-auto px-4 md:px-8 flex flex-col items-center">
+            <div
+                class="flex flex-col md:flex-row w-full justify-between items-center border-b border-white/10 pb-8 mb-8 gap-6">
+                <a href="#"
+                    class="flex items-center opacity-90 hover:opacity-100 transition-opacity p-2 -ml-2 drop-shadow-[0_0_15px_rgba(255,255,255,0.4)] bg-white/5 rounded-2xl">
+                    <img src="assets/logo.png"
+                        alt="EvET Besi Çiftliği logosu - Gebze Tavşanlı kurbanlık büyükbaş hayvan çiftliği"
+                        class="h-10 md:h-12 w-auto" />
+                </a>
+                <div class="flex gap-3">
+                    <a href="https://www.instagram.com/evetetciftligi/" target="_blank"
+                        class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-pink-500 hover:text-white transition-all duration-300">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="wpiletisim/?text=Merhaba%2C%20kurbanlık%20fiyatları%20hakkında%20bilgi%20almak%20istiyorum."
+                        class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#25D366] hover:text-white transition-all duration-300">
+                        <i class="fa-brands fa-whatsapp pt-0.5"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="text-center md:text-left w-full flex flex-col md:flex-row justify-between items-end gap-6">
+                <p
+                    class="text-[11px] md:text-xs text-stone-500/70 leading-relaxed font-light max-w-3xl text-justify md:flex-1 selection:bg-brand-primary selection:text-white">
+                    EvET Besi Çiftliği, Gebze Tavşanlı köyünde kurbanlık satışı, büyükbaş hayvan satışı ve hisse satışı
+                    hizmetleri sunmaktadır. Doğal ortamda yetiştirilmiş, sağlıklı ve güvenilir büyükbaş hayvanlar.
+                </p>
+                <div class="text-sm font-light text-stone-400 whitespace-nowrap md:ml-8">
+                    © 2026 EvET Besi Çiftliği. Tüm hakları saklıdır.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        tailwind.config.theme.extend.keyframes = { shimmer: { '100%': { transform: 'translateX(100%)' } } };
+
+        // Sticky Navbar
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 30) {
+                navbar.classList.remove('bg-transparent', 'py-5');
+                navbar.classList.add('bg-[#1a3622]/95', 'backdrop-blur-lg', 'py-3', 'shadow-lg', 'border-b', 'border-white/5');
+            } else {
+                navbar.classList.add('bg-transparent', 'py-5');
+                navbar.classList.remove('bg-[#1a3622]/95', 'backdrop-blur-lg', 'py-3', 'shadow-lg', 'border-b', 'border-white/5');
+            }
+        });
+
+        // Blog Accordion
+        function toggleBlog(targetId, btn) {
+            const content = document.getElementById(targetId);
+            const icon = btn.querySelector('i');
+            const span = btn.querySelector('span');
+            if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+                content.style.maxHeight = '0px';
+                content.style.opacity = '0';
+                icon.classList.replace('fa-chevron-up', 'fa-chevron-down');
+                span.innerText = "Devamını Oku";
+            } else {
+                content.style.maxHeight = content.scrollHeight + 50 + 'px';
+                content.style.opacity = '1';
+                icon.classList.replace('fa-chevron-down', 'fa-chevron-up');
+                span.innerText = "Kapat";
+            }
+        }
+
+        // Countdown Timer — Target: May 27, 2026
+        const targetDate = new Date("May 27, 2026 00:00:00").getTime();
+        const updateCountdown = setInterval(function () {
+            const distance = targetDate - new Date().getTime();
+            if (distance < 0) {
+                clearInterval(updateCountdown);
+                ["cd-days", "cd-hours", "cd-minutes", "cd-seconds"].forEach(id => document.getElementById(id).innerText = "00");
+                return;
+            }
+            document.getElementById("cd-days").innerText = Math.floor(distance / 86400000).toString().padStart(2, '0');
+            document.getElementById("cd-hours").innerText = Math.floor((distance % 86400000) / 3600000).toString().padStart(2, '0');
+            document.getElementById("cd-minutes").innerText = Math.floor((distance % 3600000) / 60000).toString().padStart(2, '0');
+            document.getElementById("cd-seconds").innerText = Math.floor((distance % 60000) / 1000).toString().padStart(2, '0');
+        }, 1000);
+
+        // Single-image Slider Logic
+        (function () {
+            const track = document.getElementById('sl-track');
+            const dots = document.querySelectorAll('.slider-dot');
+            const slides = track ? track.querySelectorAll('.slider-slide') : [];
+            let current = 0;
+            let autoTimer;
+
+            function goTo(idx) {
+                current = (idx + slides.length) % slides.length;
+                track.style.transform = `translateX(-${current * 100}%)`;
+                dots.forEach((d, i) => d.classList.toggle('active', i === current));
+            }
+
+            document.getElementById('sl-prev')?.addEventListener('click', () => { clearInterval(autoTimer); goTo(current - 1); startAuto(); });
+            document.getElementById('sl-next')?.addEventListener('click', () => { clearInterval(autoTimer); goTo(current + 1); startAuto(); });
+            dots.forEach(d => d.addEventListener('click', () => { clearInterval(autoTimer); goTo(+d.dataset.idx); startAuto(); }));
+
+            // Touch swipe
+            let tx = 0;
+            track?.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+            track?.addEventListener('touchend', e => {
+                const dx = e.changedTouches[0].clientX - tx;
+                if (Math.abs(dx) > 40) { clearInterval(autoTimer); goTo(dx < 0 ? current + 1 : current - 1); startAuto(); }
+            }, { passive: true });
+
+            function startAuto() { autoTimer = setInterval(() => goTo(current + 1), 4000); }
+            if (slides.length) startAuto();
+        })();
+    </script>
+
+    <!-- LocalBusiness JSON-LD Schema Markup -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "EvET Besi Çiftliği",
+      "description": "Kocaeli Gebze Tavşanlı köyünde kurbanlık, hisse ve büyükbaş hayvan satışı yapan besi çiftliği.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Gebze",
+        "addressRegion": "Kocaeli",
+        "addressCountry": "TR",
+        "streetAddress": "Tavşanlı Köyü"
+      }
+    }
+    </script>
+
+    <!-- Google Analytics Event Tracking -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        // Yardımcı fonksiyon: Eğer gtag tanımlıysa event gönder
+        const trackEvent = (eventName, params) => {
+          if (typeof gtag === 'function') {
+            gtag('event', eventName, params);
+          }
+        };
+
+        // 1. WhatsApp Tıklamalarını İzle (Potansiyel Müşteri / Lead)
+        document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
+          link.addEventListener('click', function() {
+            trackEvent('generate_lead', {
+              'event_category': 'İletişim',
+              'event_label': 'WhatsApp Tıklaması'
+            });
+          });
+        });
+
+        // 2. Telefon Araması Tıklamalarını İzle (Potansiyel Müşteri / Lead)
+        document.querySelectorAll('a[href^="tel:"]').forEach(link => {
+          link.addEventListener('click', function() {
+            trackEvent('generate_lead', {
+              'event_category': 'İletişim',
+              'event_label': 'Telefon Tıklaması'
+            });
+          });
+        });
+
+        // 3. Yol Tarifi / Harita Tıklamalarını İzle
+        document.querySelectorAll('a[href*="maps.app.goo.gl"], a[href*="google.com/maps"]').forEach(link => {
+          link.addEventListener('click', function() {
+            trackEvent('location_click', {
+              'event_category': 'Etkileşim',
+              'event_label': 'Yol Tarifi Tıklaması'
+            });
+          });
+        });
+
+        // 4. Instagram Tıklamalarını İzle
+        document.querySelectorAll('a[href*="instagram.com"]').forEach(link => {
+          link.addEventListener('click', function() {
+            trackEvent('social_click', {
+              'event_category': 'Sosyal Medya',
+              'event_label': 'Instagram Ziyareti'
+            });
+          });
+        });
+      });
+    </script>
+</body>
+</html>
